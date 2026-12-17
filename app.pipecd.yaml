@@ -4,11 +4,13 @@ kind: KubernetesApp
 
 spec:
   name: devops-web-canary
-
   labels:
     env: dev
     app: devops-web
     strategy: canary
+
+  sync:
+    prune: true
 
   input:
     manifests:
