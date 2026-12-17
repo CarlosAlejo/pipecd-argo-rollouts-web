@@ -1,4 +1,3 @@
-
 apiVersion: pipecd.dev/v1beta1
 kind: KubernetesApp
 
@@ -8,9 +7,6 @@ spec:
     env: dev
     app: devops-web
     strategy: canary
-
-  sync:
-    prune: true
 
   input:
     manifests:
