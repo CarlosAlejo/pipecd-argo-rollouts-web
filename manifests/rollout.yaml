@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/carlosalejo/pipecd-argo-rollouts-web:v1.0.0
+          image: devops-web:v1.0.0
           imagePullPolicy: IfNotPresent
 
           ports:
