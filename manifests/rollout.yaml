@@ -1,0 +1,65 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: devops-web
+  namespace: demo-apps
+spec:
+  replicas: 5
+
+  revisionHistoryLimit: 3
+
+  selector:
+    matchLabels:
+      app: devops-web
+
+  template:
+    metadata:
+      labels:
+        app: devops-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/carlosalejo/pipecd-argo-rollouts-web:v1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 80
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+
+  strategy:
+    canary:
+      stableService: devops-web-stable
+      canaryService: devops-web-canary
+
+      steps:
+        - setWeight: 20
+        - pause:
+            duration: 30s
+
+        - setWeight: 40
+        - pause:
+            duration: 30s
+
+        - setWeight: 60
+        - pause:
+            duration: 30s
+
+        - setWeight: 80
+        - pause:
+            duration: 30s

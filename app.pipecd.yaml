@@ -1,0 +1,18 @@
+
+apiVersion: pipecd.dev/v1beta1
+kind: KubernetesApp
+
+spec:
+  name: devops-web-canary
+
+  labels:
+    env: dev
+    app: devops-web
+    strategy: canary
+
+  input:
+    manifests:
+      - manifests/namespace.yaml
+      - manifests/service-stable.yaml
+      - manifests/service-canary.yaml
+      - manifests/rollout.yaml
